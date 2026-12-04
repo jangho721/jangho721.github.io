@@ -52,7 +52,19 @@
         </p>
         <ul class="mt-4 max-w-2xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/80">
           <li>
-            Led development of KPI Maker, an LLM agent that turns domain experts' plain-language KPI descriptions into verified code, producing correct values for all 12 test KPIs.
+            Led development of KPI Maker, an LLM agent that turns domain experts' plain-language KPI descriptions into verified code, producing correct values for all 12 test KPIs, checked against values I calculated by hand from each spec.
+          </li>
+          <li>
+            Built KPI Maker as four steps: interviewing the expert, reviewing the spec for logic errors, writing the code, and testing it on synthetic data, the expert's CSV, and edge cases, with up to 3 automatic fixes.
+          </li>
+          <li>
+            Cut the token use of the most expensive test KPI by 92% by adding rules for common code mistakes, such as a column the calculation never uses.
+          </li>
+          <li>
+            Changed the design review to ask the expert for the exact value of a status field, such as which value means "approved", after 11 of the 12 test specs left it unstated.
+          </li>
+          <li>
+            Added steps to edit an existing KPI and to promote a finished KPI into the platform, with regression tests and up to 3 automatic fixes.
           </li>
         </ul>
       </section>
