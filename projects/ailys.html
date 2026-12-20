@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Decision Intelligence for Insurance &amp; Loan — Jangho Seo</title>
+    <title>Decision Intelligence for Insurance &amp; Loan | Jangho Seo</title>
     <meta
       name="description"
-      content="Decision Intelligence for insurance and loan at Ailys (now DEIN) — ML measured by business KPIs, disease-risk prediction, and reject inference for no-data segments."
+      content="Decision intelligence for insurance and loan at Ailys (now DEIN): ML measured by business KPIs, disease-risk prediction, and reject inference."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,17 +37,14 @@
           Decision Intelligence for Insurance &amp; Loan
         </h1>
         <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">
-          Built ML and decision logic at Ailys (now DEIN) — judged by business outcomes
-          (claim payouts, KPI correctness) rather than accuracy alone. Two domains, one conviction:
-          a model isn't valuable until it moves a KPI. This is the problem I worked on there.
+          I built ML and decision logic at Ailys (now DEIN), judged by business results such as claim payouts and KPI correctness, not by accuracy alone. In both insurance and loan, a model has value only when it moves a KPI.
         </p>
 
         <div class="mt-6 max-w-2xl border-l-2 border-accent pl-4">
           <p class="font-mono text-xs uppercase tracking-wider text-accent">Key insight</p>
           <p class="mt-1 text-base leading-relaxed text-ink/80">
             <span class="font-medium text-ink">From a credit score to a lending decision.</span>
-            The unit of value isn't the prediction; it's the approve, price, or limit call a
-            business makes with it.
+            The value is not the prediction. It is the approve, price, or limit decision a business makes with it.
           </p>
         </div>
 
@@ -58,12 +55,12 @@
           </div>
           <div>
             <dt class="font-mono text-xs uppercase tracking-wider text-ink/60">Timeline</dt>
-            <dd class="mt-1 text-sm text-ink/80">Apr 2025 – Jul 2026</dd>
+            <dd class="mt-1 text-sm text-ink/80">Apr 24, 2025 – Jul 31, 2026</dd>
           </div>
           <div>
             <dt class="font-mono text-xs uppercase tracking-wider text-ink/60">Focus</dt>
             <dd class="mt-1 text-sm text-ink/80">
-              Insurance ML · Loan ML · Business-KPI alignment
+              Insurance ML, Loan ML, Business-KPI alignment
             </dd>
           </div>
         </dl>
@@ -76,19 +73,13 @@
         </h2>
         <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
           <p>
-            Most risk-scoring AI draws a single line: accept or reject. The decision intelligence platform I worked
-            on at Ailys treats it as a richer decision. On the insurance side that means standard, decline,
-            surcharge, exclusion, or coverage limit — explained in business terms (which loss-ratio
-            or incidence driver makes an applicant risky), not just SHAP values on a score. On the
+            Most risk-scoring AI makes one choice: accept or reject. The AI decision-making platform I worked on at Ailys makes a wider set of decisions. On the insurance side that means standard, decline, surcharge, exclusion, or coverage limit, explained in business terms such as which loss-ratio or incidence driver makes an applicant risky, not only SHAP values on a score. On the
             loan side it means finding the optimal rate and limit for segments the model has never
-            seen ground truth on, rather than declining them by default.
+            seen ground truth on, instead of declining them by default.
           </p>
           <p>
             Both domains share the same problem: the data you have is biased by decisions already
-            made. The platform reasons about what the data doesn't contain — estimating outcomes for
-            historically rejected applicants and simulating the effect of changing the rules. The
-            throughline of my work here is one conviction — a more accurate model isn't
-            automatically more valuable; it has to move a business KPI.
+            made. The platform handles what the data does not contain: it estimates outcomes for applicants who were rejected before and simulates the effect of changing the rules. My work here follows one idea: a more accurate model is not more valuable unless it moves a business KPI.
           </p>
         </div>
       </section>
@@ -96,34 +87,25 @@
       <!-- Disease prediction -->
       <section id="disease" class="border-t border-outline py-12">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-ink/60">
-          <span class="font-mono text-coral">02.</span> Insurance — predicting disease risk
+          <span class="font-mono text-coral">02.</span> Insurance: predicting disease risk
         </h2>
         <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
           <p>
-            To lower the loss ratio on new policies for a major insurer, we wanted to anticipate an
-            applicant's disease risk from their past insurance-claim history — a signal feeding
-            underwriting decisions and what-if simulations.
+            To lower the loss ratio on new policies for a life insurer, we wanted to predict an applicant's disease risk from their past claim history. The prediction feeds underwriting decisions and what-if simulations.
           </p>
           <p>
-            The hard part wasn't the model; it was defining the prediction target. Grouping diseases
-            naively is meaningless — a cold is common but tells you nothing, and a cold and a cancer
-            aren't related. So I used <strong class="font-medium text-ink">pointwise mutual
-            information (PMI)</strong> to measure how strongly diseases actually co-occur, kept only
-            associations within a confidence band I trusted, and used the hierarchical structure of
-            diagnosis codes to group similar diseases into sensible inputs and outputs.
+            The hard part was not the model. It was defining the prediction target. Grouping diseases by simple counts does not work: a cold is common but tells you little, and a cold and a cancer are not related. So I used <strong class="font-medium text-ink">pointwise mutual
+            information (PMI)</strong> to measure how often diseases occur together, kept only the associations within a confidence band I trusted, and used the hierarchy of diagnosis codes to group similar diseases into inputs and outputs.
           </p>
           <p>
-            On top of that target I built a two-step design — candidate generation then ranking — so
-            the prediction could also be reused as a single feature elsewhere; the predictor itself
-            is an MLP. Data was prepared as a mart over existing internal tables (SQL + Polars) with
-            a batch program, and the training pipeline ran on AWS SageMaker.
+            On top of that target I built a two-step design, candidate generation and then ranking, so the prediction can also be reused as a single feature elsewhere. The predictor is an MLP. I prepared the data as a mart over existing internal tables with SQL and Polars in a batch program, and the training pipeline ran on AWS SageMaker.
           </p>
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="rounded-3xl border border-outline/60 bg-surface p-5 transition-all hover:-translate-y-0.5 hover:shadow-md">
             <p class="font-mono text-2xl font-semibold text-accent">93%</p>
-            <p class="mt-1 text-sm text-ink/70">recall (tuned for, by design)</p>
+            <p class="mt-1 text-sm text-ink/70">recall, set as the goal</p>
           </div>
           <div class="rounded-3xl border border-outline/60 bg-sand p-5 transition-all hover:-translate-y-0.5 hover:shadow-md">
             <p class="font-mono text-2xl font-semibold text-accent">88%</p>
@@ -133,14 +115,10 @@
 
         <ul class="mt-6 max-w-2xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/80">
           <li>
-            Tuned for high recall (93%) at the client's request: in risk screening, missing a
-            high-risk applicant costs far more than a false flag a human can review, so I accepted
-            lower precision deliberately — a trade made on business cost, not model vanity.
+            Aimed for high recall (93%) at the client's request. In risk screening, missing a high-risk applicant costs more than a false flag that a person can review, so I accepted lower precision. The choice was based on business cost.
           </li>
           <li>
-            Predicted which of 1,580 diseases and 14 benefit types would be paid within two years
-            of signing, and surfaced where disease relationships are genuinely ambiguous — the
-            kind of insight underwriters can actually act on.
+            Predicted which of 1,580 diseases would be paid, and under which of 14 benefit types, within two years of signing, and showed where disease relationships are unclear, which underwriters can use.
           </li>
         </ul>
       </section>
@@ -148,20 +126,14 @@
       <!-- Loan -->
       <section id="loan" class="border-t border-outline py-12">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-ink/60">
-          <span class="font-mono text-sun">03.</span> Loan — reject inference &amp; KPI logic
+          <span class="font-mono text-sun">03.</span> Loan: reject inference
         </h2>
         <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
           <p>
-            As loan markets saturate, lenders need to expand into thin-file segments — the
-            underserved and younger customers who were historically declined not because they're
-            risky, but because there's no repayment data on them. The problem: credit models only
-            learn from borrowers who were approved, so they're blind to these segments by design.
+            As loan markets fill up, lenders need to reach thin-file segments: younger and underserved customers who were declined because there is no repayment data on them, not because they are risky. Credit models learn only from borrowers who were approved, so they cannot see these segments.
           </p>
           <p>
-            I researched reject inference for card applicants without credit history — estimating
-            outcomes for those no-data segments so a lender could expand approvals without flying
-            blind on risk, and reducing the bias of default models trained only on approved
-            customers.
+            I researched reject inference for card applicants without credit history. It estimates outcomes for these segments so a lender can approve more low-risk applicants and increase profit while still seeing the risk, and it reduces the bias of default models trained only on approved customers.
           </p>
         </div>
 
@@ -171,65 +143,29 @@
             where no repayment data exists.
           </li>
           <li>
-            Considered a safety margin on top of each risk estimate to account for data
-            uncertainty.
+            Gave more weight to applicants who defaulted earlier, because early default means higher risk.
           </li>
           <li>
-            Considered a profitability view that folds in expected card spend alongside default
-            risk.
+            Trained a model on approved applicants with lower credit grades to estimate the default risk of rejected applicants, assuming the two groups are similar. The model had a lower AUC than I expected. This showed me that data from approved applicants alone is not enough.
+          </li>
+          <li>
+            Considered a safety margin on each risk estimate for data uncertainty.
+          </li>
+          <li>
+            Considered a profitability view that includes expected card spend and default risk.
           </li>
         </ul>
 
-        <div class="mt-4 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
-          <p>
-            I also built the business-rule logic that turns a lender's own KPIs — approval-rate
-            target, delinquency cap, margin floor — into the actual decisions the platform makes.
-            The bridge between "what the business cares about" and "what the system does."
-          </p>
-        </div>
-
-      </section>
-
-      <!-- Agents -->
-      <section id="agents" class="border-t border-outline py-12">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-ink/60">
-          <span class="font-mono text-leaf">04.</span> Insurance — AI agents
-        </h2>
-        <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
-          <p>
-            On the insurance side I built a multi-agent system that lets underwriters and actuaries
-            query the platform in plain language — no SQL, no analyst bottleneck. An underwriter
-            can ask "is there fraud-like activity in our book this month?" and get a structured
-            answer backed by actual data, not a hallucination.
-          </p>
-          <p>
-            The architecture combines three patterns. <strong class="font-medium text-ink">RAG</strong>
-            over internal book data and GA reports grounds the agents in real numbers.
-            <strong class="font-medium text-ink">Tool use</strong> lets agents call live APIs —
-            pulling insurance news, running market research, triggering report generation — rather
-            than relying on stale context. A <strong class="font-medium text-ink">multi-agent</strong>
-            setup routes different task types to specialized agents: one handles analytical
-            questions over internal data, another handles market and news research, a third
-            generates structured reports on demand.
-          </p>
-          <p>
-            One architectural decision driven by security: sensitive internal book data never
-            leaves the environment, so those agents run on a self-hosted model. External-facing
-            tasks — market research, news summarization — use Claude. The split is a deliberate
-            tradeoff between capability and data governance, not a cost optimization.
-          </p>
-        </div>
       </section>
 
       <!-- Limitations -->
       <section id="limitations" class="border-t border-outline py-12">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-ink/60">
-          <span class="font-mono text-accent">05.</span> Limitations
+          <span class="font-mono text-accent">04.</span> Limitations
         </h2>
         <ul class="mt-6 max-w-2xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/80">
           <li>
-            Reject inference rests on an assumption I can't test up front: that approved-segment
-            profiles stand in for people who were never lent to. Real performance only shows up as
+            Reject inference rests on an assumption I cannot test in advance: that approved-segment profiles stand in for people who were never lent to. Real performance only shows up as
             repayment data accrues, so this work is research, not a measured production result.
           </li>
           <li>
