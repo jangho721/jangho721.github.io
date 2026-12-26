@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NovoRank — Jangho Seo</title>
+    <title>NovoRank | Jangho Seo</title>
     <meta
       name="description"
-      content="NovoRank — a machine learning post-processing tool that re-ranks de novo peptide sequencing results using spectral clustering and deep learning. Published in the Journal of Proteome Research."
+      content="NovoRank is a machine learning post-processing tool that re-ranks de novo peptide sequencing results using spectral clustering and deep learning. Published in the Journal of Proteome Research."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,16 +36,16 @@
         <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">NovoRank</h1>
         <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">
           A machine learning post-processing tool that re-ranks <em>de novo</em> peptide sequencing
-          results by analysing similar spectra together — improving identification accuracy across
-          existing tools, with no change to the tools themselves.
+          results by analyzing similar spectra together. It improves the precision and recall of
+          existing tools without changing the tools themselves.
         </p>
 
         <div class="mt-6 max-w-2xl border-l-2 border-accent pl-4">
           <p class="font-mono text-xs uppercase tracking-wider text-accent">Key insight</p>
           <p class="mt-1 text-base leading-relaxed text-ink/80">
             <span class="font-medium text-ink">From scoring each spectrum alone to checking it against its neighbors.</span>
-            Similar spectra often come from the same peptide, so they can vouch for or contradict a
-            candidate.
+            Similar spectra often come from the same peptide, so they can show whether a candidate is
+            right or wrong.
           </p>
         </div>
 
@@ -110,15 +110,15 @@
         <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
           <p>
             <em>De novo</em> sequencing identifies peptide sequences directly from mass-spectrometry
-            data, without relying on a protein database. That makes it essential for finding novel
-            peptides — for example, neoantigen discovery in immunotherapy.
+            data, without a protein database. So it is used to find new peptides, such as neoantigens
+            for immunotherapy.
           </p>
           <p>
-            But conventional <em>de novo</em> tools score each spectrum in isolation and lean on
-            imperfect scoring functions, so they frequently rank the wrong peptide first —
-            especially near the peptide ends, where key fragment ions are often missing and the
-            amino-acid order turns ambiguous. The information sitting in <em>other, similar</em>
-            spectra — which likely come from the same peptide — goes unused.
+            But conventional <em>de novo</em> tools score each spectrum alone, and their scoring
+            functions are not perfect, so they often rank the wrong peptide first. Many errors are
+            near the peptide ends, where key fragment ions are often missing and the amino-acid
+            order is unclear. These tools do not use the information in other, similar spectra,
+            which are likely to come from the same peptide.
           </p>
         </div>
       </section>
@@ -129,49 +129,48 @@
           <span class="font-mono text-coral">02.</span> Approach
         </h2>
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink/80">
-          NovoRank re-ranks candidate peptides by analysing similar spectra together, assuming they
-          originate from the same peptide species. Four pieces make that work:
+          NovoRank re-ranks candidate peptides by analyzing similar spectra together, assuming they
+          come from the same peptide. It has four parts:
         </p>
         <ol class="mt-6 max-w-2xl space-y-5">
           <li>
             <p class="font-medium">Two-step clustering</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
               MS-Cluster groups similar spectra first, then DBSCAN refines each group, so
-              spectra from the same peptide land together more precisely.
+              each cluster holds spectra from the same peptide more often.
             </p>
           </li>
           <li>
             <p class="font-medium">C-score</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              A cluster-aware score that normalises the summed <em>de novo</em> scores of a peptide
-              by cluster size. Peptides that score well <em>and</em> recur across a cluster rank
-              higher, while clusters of different sizes stay comparable.
+              The sum of a peptide's <em>de novo</em> scores in a cluster, divided by the cluster size.
+              Peptides that score high and appear many times in a cluster rank higher, and clusters
+              of different sizes can be compared.
             </p>
           </li>
           <li>
             <p class="font-medium">A deep learning re-ranker</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              A siamese model with shared weights compares the top two candidates and picks the
-              better one (learning-to-rank). It fuses three views of each candidate: the spectrum
-              through a sub-network, the peptide sequence through a ConvNet + BiLSTM, and six tabular
-              features (C-score, XCorr, fragment-ion match, ΔRT, …) through dense layers.
+              A Siamese model with shared weights compares the top two candidates and picks the better
+              one. It uses three inputs for each candidate: the spectrum through a sub-network, the
+              peptide sequence through a CNN and a BiLSTM, and six tabular features, such as
+              C-score, XCorr, fragment-ion match, and ΔRT, through dense layers.
             </p>
           </li>
           <li>
-            <p class="font-medium">Tool-agnostic by design</p>
+            <p class="font-medium">Works with existing tools</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              NovoRank sits downstream of existing <em>de novo</em> tools, so it improves their
-              precision and recall without modifying the tools themselves.
+              NovoRank takes the output of existing <em>de novo</em> tools, so it improves their
+              precision and recall without changing the tools themselves.
             </p>
           </li>
         </ol>
 
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink/80">
-          The quiet hard part was the clustering and the C-score. They look simple, but landing on
-          features that powerful took real proteomics understanding and a long stretch of trial and
-          error — I'd chased several new spectrum-to-peptide matching scores that went nowhere before
-          these worked. As first author I performed the proteomic data analysis and developed and
-          implemented the full tool.
+          The hardest part was the clustering and the C-score. They look simple, but I had to
+          understand proteomics to find them. Before these worked, I tried several new
+          spectrum-to-peptide matching scores that did not work. As first author, I analyzed the
+          proteomics data and developed the full tool.
         </p>
       </section>
 
@@ -217,13 +216,13 @@
         </h2>
         <ul class="mt-6 max-w-2xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/80">
           <li>
-            The gains are real but modest, and for the strongest tool (Casanovo) the improvement is
-            smaller at the peptide level than at the PSM level.
+            The gains are small for the strongest tool, Casanovo, and they are smaller at the peptide
+            level than at the peptide-spectrum match (PSM) level.
           </li>
           <li>
-            NovoRank re-ranks at the PSM level, but the real evidence lives at the cluster level —
-            multiple spectra from the same peptide. A cluster-level identification score, rather
-            than per-PSM, is the natural next step.
+            NovoRank re-ranks at the PSM level, but the evidence is at the cluster level, where many
+            spectra come from the same peptide. The next step is an identification score for each
+            cluster, not for each PSM.
           </li>
         </ul>
       </section>

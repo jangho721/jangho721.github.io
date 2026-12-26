@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Construction Site Hazard Detection — Jangho Seo</title>
+    <title>Construction Site Hazard Detection | Jangho Seo</title>
     <meta
       name="description"
-      content="Construction Site Hazard Detection — image classification and object detection for small- and medium-sized hazards in indoor construction sites, part of an automated safety-rule-checking research project."
+      content="Image classification and object detection for small tools on indoor construction sites, part of a research project on automated safety rule checking."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,18 +37,18 @@
           Construction Site Hazard Detection
         </h1>
         <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">
-          Recognizing the small tools that cause accidents on construction sites — defining the
-          object classes, collecting real-site data under messy camera conditions, training
-          detection models, and testing whether augmentation actually helps. My first machine
-          learning research, as a civil-engineering undergrad.
+          I worked on recognizing the small tools that cause accidents on construction sites. I
+          defined the object classes, collected images, trained models, and tested whether
+          augmentation helps. This was my first machine learning research, as a civil engineering
+          undergraduate.
         </p>
 
         <div class="mt-6 max-w-2xl border-l-2 border-accent pl-4">
           <p class="font-mono text-xs uppercase tracking-wider text-accent">Key insight</p>
           <p class="mt-1 text-base leading-relaxed text-ink/80">
             <span class="font-medium text-ink">From assumed augmentation to measured augmentation.</span>
-            Which transforms help is an empirical question, and for these small objects rotation
-            turned out to hurt.
+            I had to test which augmentations help. For these small objects, rotation with shift
+            lowered accuracy.
           </p>
         </div>
 
@@ -79,16 +79,16 @@
         </h2>
         <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
           <p>
-            Indoor construction sites are littered with small tools — hammers, shovels, electric
-            drills, spanners — that get left lying around and cause accidents. The lab's broader
-            goal was to automate safety-rule checking, which first requires recognizing these
-            objects from site imagery.
+            Small tools such as hammers, shovels, electric drills, and spanners are often left on the
+            floor of indoor construction sites and cause accidents. The lab's goal was to automate
+            safety rule checking. The checks first need a model that recognizes these tools in site
+            images.
           </p>
           <p>
-            That recognition is harder than it sounds. It's data-hungry, real site footage is messy
-            (varied distance, angle, occlusion, lighting), and labeled images of these small objects
-            are scarce. So the work split into two real questions: collect data that reflects actual
-            site conditions, and figure out whether augmentation actually closes the data gap.
+            This is hard for two reasons. Distance, angle, occlusion, and lighting change from image to
+            image, and there are few labeled images of these tools. So I had two tasks: collect
+            images that match site conditions, and test whether augmentation can make up for the
+            small amount of data.
           </p>
         </div>
       </section>
@@ -100,37 +100,35 @@
         </h2>
         <ol class="mt-6 max-w-2xl space-y-5">
           <li>
-            <p class="font-medium">Grounded the problem</p>
+            <p class="font-medium">Defined the object classes</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Chose which hazard objects to recognize based on construction standards (standard
-              specifications and quantity-per-unit references), so the task reflected the tools
-              actually found on site rather than an arbitrary list.
+              Chose which tools to recognize from construction standards, such as standard
+              specifications and quantity-per-unit references, so the classes match the tools found
+              on site.
             </p>
           </li>
           <li>
-            <p class="font-medium">Collected real-site data</p>
+            <p class="font-medium">Collected images</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Spent much of the project shooting images across real environments — soil, sidewalk
-              block, asphalt, indoor sites — deliberately spanning the conditions that break
-              recognition: distance, angle, occlusion, and lighting. This was the slow, unglamorous
-              part, and the part that mattered most.
+              Took photos on soil, sidewalk blocks, asphalt, and indoor sites, and changed the
+              distance, angle, occlusion, and lighting, because these make recognition fail. This
+              took much of the project, and it mattered most.
             </p>
           </li>
           <li>
             <p class="font-medium">Trained detection &amp; recognition models</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Got a YOLO-based object detector training and running on the collected data — checking
-              results qualitatively on real site footage — alongside a CNN classifier for the
-              individual objects. My part covered collection, labeling, training, and
-              the augmentation study.
+              Trained a YOLO object detector on the collected images and checked its results by eye on
+              site footage. Also trained a CNN classifier for single objects. My part was
+              collection, labeling, training, and the augmentation study.
             </p>
           </li>
           <li>
-            <p class="font-medium">Tested whether augmentation actually helps</p>
+            <p class="font-medium">Tested whether augmentation helps</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Rather than assume augmentation is free accuracy, I ran a controlled study (published):
-              four augmentations combined two at a time into six training sets (A–F) on a 4,000-image,
-              four-class benchmark, each compared against the un-augmented baseline.
+              Combined four augmentations two at a time into six training sets (A–F), using 4,000
+              images in four classes, and compared each set with a baseline without augmentation.
+              This study was published.
             </p>
           </li>
         </ol>
@@ -216,13 +214,12 @@
 
         <ul class="mt-6 max-w-2xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/80">
           <li>
-            Augmentation lifted accuracy by +0.7% on average, up to +1.9% — modest, but consistent
-            where it counted. Zoom-based sets (E, F) helped most.
+            Augmentation raised accuracy by 0.7% on average and by up to 1.9%. The gain is small.
+            Two sets with zoom (E, F) helped most.
           </li>
           <li>
-            Rotation-heavy sets (A, D) didn't reliably improve, suggesting rotation is a poor fit
-            for these small, orientation-stable objects — a more useful takeaway than the headline
-            number.
+            Two sets with rotation (A, D) did not improve accuracy. This suggests that rotation does
+            not suit these small objects.
           </li>
         </ul>
 
@@ -255,25 +252,22 @@
           <span class="font-mono text-leaf">04.</span> Context
         </h2>
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink/80">
-          This recognition work fed a larger lab effort toward a digital-twin system for automated
-          safety-rule checking; the point-cloud, BIM, and digital-twin pieces were other
-          researchers' work, not mine.
+          This work was part of a larger lab project to build a digital-twin system for automated
+          safety rule checking. Other researchers did the point-cloud, BIM, and digital-twin work.
         </p>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink/80">
-          It was my first hands-on machine-learning research, and I came to it from civil
-          engineering. As a kid I'd stayed up late on robot programming, drawn to the idea of
-          teaching a machine from data, so I added a software-convergence double major — and as I
-          learned, it clicked that this applied far beyond robots, anywhere data piles up. That
-          curiosity is what pushed me to join this lab as an undergraduate researcher. It's where ML
-          stopped being a class and became something I'd build a career on: I learned the parts that
-          actually matter — framing a problem worth solving, collecting data that survives the real
-          world, and asking whether a result is meaningful instead of just reporting it.
+          I came to machine learning from civil engineering. As a child I stayed up late to program
+          robots, and I liked the idea of teaching a machine from data. So I added a second major in
+          software convergence engineering, and I learned that machine learning can be used in any
+          field that has data, not only in robots. That is why I joined this lab as an undergraduate
+          researcher. Here I decided to make machine learning my career. I learned to define a
+          problem, to collect data that matches real conditions, and to ask whether a result means
+          something before I report it.
         </p>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink/80">
           <span class="font-medium text-ink">What I'd do differently:</span> I judged the detector
-          by eye. Today I'd measure it properly — track mAP and run a real validation rather than
-          trusting a visual impression — and evaluate augmentation on the detection task itself,
-          across more realistic site conditions.
+          by eye. Today I would measure mAP on a validation set. I would also test augmentation on
+          the detection task itself, under more site conditions.
         </p>
         <p class="mt-6 max-w-2xl text-sm leading-relaxed text-ink/60">
           C. W. Jeon, <strong class="font-medium text-ink/80">J. Seo</strong>, E. D. Lee, M. Chung,

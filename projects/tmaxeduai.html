@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Personalized Learning at Scale — Jangho Seo</title>
+    <title>Personalized Learning at Scale | Jangho Seo</title>
     <meta
       name="description"
-      content="Personalized Learning at Scale — knowledge tracing and recommendation systems for AI-driven education, built at TmaxRG."
+      content="Knowledge tracing and recommendation systems for AI-driven education, built at TmaxRG."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,18 +37,18 @@
           Personalized Learning at Scale
         </h1>
         <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/80">
-          AI for more equal learning: estimate what each learner knows so they get the right
-          difficulty — not problems so hard they give up — and recommend the courses they'd
-          actually care about. Across WAPL Math, a math learning platform, digital math textbooks, and Samsung Multicampus,
-          a corporate learning platform.
+          I worked on AI that estimates what each learner knows, gives problems at the right
+          difficulty, and recommends courses that match their interests. I did this work for WAPL
+          Math, a math learning platform, for digital math textbooks, and for Samsung Multicampus, a
+          corporate learning platform.
         </p>
 
         <div class="mt-6 max-w-2xl border-l-2 border-accent pl-4">
           <p class="font-mono text-xs uppercase tracking-wider text-accent">Key insight</p>
           <p class="mt-1 text-base leading-relaxed text-ink/80">
             <span class="font-medium text-ink">From a black-box estimate to a rule teachers can trust.</span>
-            When data is scarce and stakes are high, ship something explainable on day one and
-            let it accumulate the data for ML later.
+            A new product has little data. So start with rules that teachers can understand, and
+            collect the data for ML later.
           </p>
         </div>
 
@@ -77,16 +77,14 @@
         </h2>
         <div class="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/80">
           <p>
-            One-size-fits-all content fails learners in two opposite ways. Give a struggling
-            student problems that are too hard and they lose motivation — the fun drains out. Drop a
-            motivated learner into a sea of courses with no guidance and they can't find what's
-            actually relevant to them.
+            Giving every learner the same content causes two problems. A student who gets problems that
+            are too hard loses motivation. A learner who sees thousands of courses without guidance
+            cannot find the ones that match their interests.
           </p>
           <p>
-            Closing both gaps means answering two questions well — <em>what does this learner
-            currently know?</em> (so you can serve the right difficulty) and <em>what would they
-            actually want next?</em> (so the path stays relevant) — for new learners with little
-            history (cold-start), live, at scale.
+            To solve both, a system has to answer two questions: <em>what does this learner know
+            now?</em> and <em>what do they want to learn next?</em> It is harder for new learners,
+            who have little history.
           </p>
         </div>
       </section>
@@ -98,56 +96,54 @@
         </h2>
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink/80">
           For a new digital math textbook, the goal was adaptive practice: the right problems for
-          each student. The obvious tool, our team's deep knowledge-tracing model, needs a lot of
-          per-student solving history that a brand-new product simply doesn't have yet. So I
-          designed a rule-based system that works from day one <em>and</em> quietly accumulates the
-          data to make ML possible later.
+          each student. Our team's deep knowledge tracing model needs a long solving
+          history for each student, and a new product does not have one. So I designed a rule-based
+          system that works from the first day and collects the data that ML needs later.
         </p>
         <ol class="mt-6 max-w-2xl space-y-5">
           <li>
             <p class="font-medium">A knowledge state with no cold start</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Every sub-unit has a few common problems (3–5) every student solves, so there's never
-              zero history. From correctness and item difficulty, the system estimates per-concept
-              mastery.
+              Every sub-unit starts with 3 to 5 common problems that all students solve, so every
+              student has some history. The system uses correctness and problem difficulty to
+              estimate how well a student knows each concept.
             </p>
           </li>
           <li>
             <p class="font-medium">Adaptive problem sets</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Based on that state, it assigns a tailored number and difficulty of problems,
-              advancing through sub-unit review → unit → final assessment. Do well and it serves
-              more, harder items; struggle and it serves more concept-reinforcing, easier ones — and
-              a missed foundational item triggers a problem from the prerequisite concept in the
-              knowledge map.
+              The system uses this estimate to set the number and difficulty of problems, from
+              sub-unit review to unit and final assessment. Students who do well get more and harder
+              problems. Students who struggle get easier problems that review the concept. When a
+              student misses a basic problem, the system gives one from the prerequisite concept in
+              the knowledge map.
             </p>
           </li>
           <li>
             <p class="font-medium">Signals beyond right and wrong</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Mastery rises and falls differently depending on item difficulty, and solving time
-              counts too — rushing or guessing too fast is penalized rather than rewarded.
+              The estimate goes up or down by a different amount for each difficulty level. Solving
+              time counts too: an answer that is too fast, like a guess, lowers the estimate.
             </p>
           </li>
           <li>
             <p class="font-medium">Built for teachers, in Java</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              The deployment solution was Java-only: SQL pulls difficulty-appropriate items, Java
-              assembles each problem set and caps repeats so the same problem doesn't keep
-              reappearing. Teachers can also enter parameters (target difficulty, class size) to
-              auto-generate a workbook from the problem bank.
+              The deployment platform supported only Java. SQL selects problems at the right
+              difficulty, and Java builds each problem set and limits how often a problem repeats.
+              Teachers can also enter a target difficulty and class size to create a workbook from
+              the problem bank.
             </p>
           </li>
         </ol>
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink/80">
-          <span class="font-medium text-ink">Why rules, not a model?</span> In education, teachers
-          can't blindly trust a black-box estimate for high-stakes assessments — it has to be
-          understandable and respect curriculum order. Rules earned that trust early, and I tuned
-          them with field teachers, by grade level. Just as important, I designed the database to
-          double as an ML foundation — logging problems served, correctness, difficulty, and
-          achievement — so the product ships as rules today while accumulating the labeled history
-          to move to ML (a Deep Knowledge Tracing–based diagnosis model I also researched)
-          tomorrow. Delivered via RESTful APIs on the internal platform.
+          <span class="font-medium text-ink">Why rules, not a model?</span> Teachers
+          need to understand an estimate before they use it in an assessment, and it has to follow
+          the curriculum order. Teachers can understand rules, and I tuned the rules with teachers
+          for each grade. I also designed the database to record the problems given, correctness,
+          difficulty, and achievement. This data can later train an ML model, such as the diagnosis
+          model based on Deep Knowledge Tracing that I also researched. I delivered the system
+          through REST APIs on the internal platform.
         </p>
       </section>
 
@@ -157,26 +153,25 @@
           <span class="font-mono text-sun">03.</span> The learning platform at scale
         </h2>
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink/80">
-          On Samsung Multicampus, a corporate learning platform, the question
-          flips from "what should this student practice next" to "which of thousands of courses
-          would this learner actually want" — running live, across many tenants.
+          On Samsung Multicampus, a corporate learning platform, the question was different: which of
+          thousands of courses does this learner want? The system ran for many client companies.
         </p>
         <ol class="mt-6 max-w-2xl space-y-5">
           <li>
             <p class="font-medium">A two-layer recommender</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              An LSTM over each learner's course and content history plus profile to predict what
-              they'll engage with, and a BERT model matching their interests and role to course
-              titles. Added cold-start handling (skipping learners and tenants with too little
-              history) and filtering to drop mandatory and duplicate courses.
+              An LSTM uses each learner's course history, content history, and profile to predict what
+              they will engage with. A BERT model matches their interests and role to course titles. I
+              also skipped learners and clients with too little history, and removed mandatory and
+              duplicate courses.
             </p>
           </li>
           <li>
             <p class="font-medium">Production &amp; MLOps</p>
             <p class="mt-2 text-sm leading-relaxed text-ink/80">
-              Shipped it through Airflow — re-inferring daily on fresh activity and retraining
-              weekly on the full history — with pre/post-processing to keep recommendations valid
-              across a multi-tenant platform, writing per-user recommendations to the databases of about 800 client sites.
+              I deployed it with Airflow. It makes new recommendations every day from recent activity
+              and retrains every week on the full history. It then writes the recommendations for
+              each user to the databases of about 800 client sites.
             </p>
           </li>
         </ol>
@@ -253,8 +248,8 @@
             Samsung Multicampus.
           </li>
           <li>
-            For the knowledge-tracing PoC, I also surfaced the model's explainability limits and
-            proposed directions to make it interpretable enough for real deployment.
+            For the knowledge-tracing PoC, I also found where the model is hard to explain and proposed
+            ways to make it easier to understand before deployment.
           </li>
         </ul>
       </section>
@@ -266,16 +261,17 @@
         </h2>
         <ul class="mt-6 max-w-2xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/80">
           <li>
-            The textbook's mastery estimate is rule-based: it earns teacher trust, but it can't
-            learn patterns I didn't write down. The ML upgrade is designed for, not delivered.
+            The textbook estimate uses rules. Teachers can understand it, but it cannot learn patterns
+            that I did not write down. The database is ready for an ML model, but I did not build
+            that step.
           </li>
           <li>
-            The recommender skips learners and tenants with too little history, so exactly the
-            newest users get no personalization.
+            The recommender skips learners and tenants with too little history, so
+            the newest users get no recommendations.
           </li>
           <li>
-            The knowledge-tracing model reached 0.88 AUC only as a PoC; its explainability limits
-            would have to be solved before real deployment.
+            The knowledge-tracing model reached 0.88 AUC only as a PoC. It has to be easier to explain
+            before deployment.
           </li>
         </ul>
       </section>
@@ -287,9 +283,7 @@
         </h2>
         <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink/80">
           I helped write and present a KEIT research proposal on project-based peer learning for
-          worker reskilling, applying the same ideas. It won a ₩2.7B government grant. Same
-          conviction
-          underneath: learning should meet people where they are.
+          worker reskilling, using the same ideas. It won a ₩2.7B government grant.
         </p>
       </section>
 
